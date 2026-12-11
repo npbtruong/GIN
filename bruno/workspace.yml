@@ -1,0 +1,12 @@
+opencollection: 1.0.0
+info:
+  name: "GIN"
+  type: workspace
+
+collections:
+  - name: "GIN"
+    path: "collections/GIN"
+
+specs:
+
+docs: ''
