@@ -11,47 +11,40 @@ func main() {
 
 	r := gin.Default()
 
+	v1 := r.Group("/api/v1")
 	{
-		v1 := r.Group("/api/v1")
+		user := v1.Group("/users")
 		{
-			user := v1.Group("/users")
-			{
-				userHandlerV1 := v1handler.NewUserHandler()
-				user.GET("", userHandlerV1.GetUsersV1)
-				user.GET("/:id", userHandlerV1.GetUsersByIdV1)
-				user.POST("", userHandlerV1.CreateUsersV1)
-				user.PUT("/:id", userHandlerV1.UpdateUsersV1)
-				user.DELETE("/:id", userHandlerV1.DeleteUsersV1)
-			}
-		}
-		{
-			product := v1.Group("/products")
-			{
-				productHandlerV1 := v1handler.NewProductHandler()
-				product.GET("", productHandlerV1.GetProductsV1)
-				product.GET("/:id", productHandlerV1.GetProductsByIdV1)
-				product.POST("", productHandlerV1.CreateProductsV1)
-				product.PUT("/:id", productHandlerV1.UpdateProductsV1)
-				product.DELETE("/:id", productHandlerV1.DeleteProductsV1)
-			}
+			userHandlerV1 := v1handler.NewUserHandler()
+			user.GET("", userHandlerV1.GetUsersV1)
+			user.GET("/:id", userHandlerV1.GetUsersByIdV1)
+			user.POST("", userHandlerV1.CreateUsersV1)
+			user.PUT("/:id", userHandlerV1.UpdateUsersV1)
+			user.DELETE("/:id", userHandlerV1.DeleteUsersV1)
 		}
 
+		product := v1.Group("/products")
+		{
+			productHandlerV1 := v1handler.NewProductHandler()
+			product.GET("", productHandlerV1.GetProductsV1)
+			product.GET("/:id", productHandlerV1.GetProductsByIdV1)
+			product.POST("", productHandlerV1.CreateProductsV1)
+			product.PUT("/:id", productHandlerV1.UpdateProductsV1)
+			product.DELETE("/:id", productHandlerV1.DeleteProductsV1)
+		}
 	}
 
+	v2 := r.Group("/api/v2")
 	{
-		v2 := r.Group("/api/v2")
+		user := v2.Group("/users")
 		{
-			user := v2.Group("/users")
-			{
-				userHandlerV2 := v2handler.NewUserHandler()
-				user.GET("", userHandlerV2.GetUsersV2)
-				user.GET("/:id", userHandlerV2.GetUsersByIdV2)
-				user.POST("", userHandlerV2.CreateUsersV2)
-				user.PUT("/:id", userHandlerV2.UpdateUsersV2)
-				user.DELETE("/:id", userHandlerV2.DeleteUsersV2)
-			}
+			userHandlerV2 := v2handler.NewUserHandler()
+			user.GET("", userHandlerV2.GetUsersV2)
+			user.GET("/:id", userHandlerV2.GetUsersByIdV2)
+			user.POST("", userHandlerV2.CreateUsersV2)
+			user.PUT("/:id", userHandlerV2.UpdateUsersV2)
+			user.DELETE("/:id", userHandlerV2.DeleteUsersV2)
 		}
-
 	}
 
 	r.Run(":8080")
