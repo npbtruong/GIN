@@ -33,6 +33,12 @@ func main() {
 			product.PUT("/:id", productHandlerV1.UpdateProductsV1)
 			product.DELETE("/:id", productHandlerV1.DeleteProductsV1)
 		}
+
+		category := v1.Group("/categories")
+		{
+			categoryHandlerV1 := v1handler.NewCategoryHandler()
+			category.GET("/:category",categoryHandlerV1.GetCategoryByCategoryV1)
+		}
 	}
 
 	v2 := r.Group("/api/v2")

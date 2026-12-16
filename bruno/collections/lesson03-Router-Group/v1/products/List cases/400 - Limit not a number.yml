@@ -1,0 +1,32 @@
+info:
+  name: 400 - Limit not a number
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: http://localhost:8080/api/v1/products?search=iphone&Limit=abc
+  params:
+    - name: search
+      value: "iphone"
+      type: query
+    - name: Limit
+      value: "abc"
+      type: query
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "400"
+    - expression: res.body.error
+      operator: eq
+      value: "Limit must be a positive number"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
