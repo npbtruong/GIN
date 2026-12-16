@@ -1,5 +1,5 @@
 info:
-  name: Products / By Id / params
+  name: Product Car By Id - query
   type: http
   seq: 4
 
@@ -8,7 +8,7 @@ http:
   url: http://localhost:8080/products/car/123?color=red&price=10000
   params:
     - name: color
-      value: red
+      value: "red"
       type: query
     - name: price
       value: "10000"

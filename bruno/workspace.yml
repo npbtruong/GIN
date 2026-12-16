@@ -4,8 +4,10 @@ info:
   type: workspace
 
 collections:
-  - name: "GIN"
-    path: "collections/GIN"
+  - name: "lesson02-Gin-starter"
+    path: "collections/lesson02-Gin-starter"
+  - name: "lesson03-Router-Group"
+    path: "collections/lesson03-Router-Group"
 
 specs:
 

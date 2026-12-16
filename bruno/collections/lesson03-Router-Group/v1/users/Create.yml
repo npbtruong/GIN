@@ -1,7 +1,7 @@
 info:
-  name: Create User V1
+  name: Create
   type: http
-  seq: 7
+  seq: 4
 
 http:
   method: POST

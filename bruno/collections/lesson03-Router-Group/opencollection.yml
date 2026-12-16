@@ -1,7 +1,7 @@
 opencollection: 1.0.0
 
 info:
-  name: GIN
+  name: lesson03-Router-Group
 bundled: false
 extensions:
   bruno:

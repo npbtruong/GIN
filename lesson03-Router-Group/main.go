@@ -18,6 +18,7 @@ func main() {
 			userHandlerV1 := v1handler.NewUserHandler()
 			user.GET("", userHandlerV1.GetUsersV1)
 			user.GET("/:id", userHandlerV1.GetUsersByIdV1)
+			user.GET("/admin/:uuid", userHandlerV1.GetUsersByUUIdV1)
 			user.POST("", userHandlerV1.CreateUsersV1)
 			user.PUT("/:id", userHandlerV1.UpdateUsersV1)
 			user.DELETE("/:id", userHandlerV1.DeleteUsersV1)
@@ -27,7 +28,7 @@ func main() {
 		{
 			productHandlerV1 := v1handler.NewProductHandler()
 			product.GET("", productHandlerV1.GetProductsV1)
-			product.GET("/:id", productHandlerV1.GetProductsByIdV1)
+			product.GET("/:slug", productHandlerV1.GetProductsBySlugV1)
 			product.POST("", productHandlerV1.CreateProductsV1)
 			product.PUT("/:id", productHandlerV1.UpdateProductsV1)
 			product.DELETE("/:id", productHandlerV1.DeleteProductsV1)
