@@ -2,6 +2,7 @@ package v1handler
 
 import (
 	"net/http"
+	"npbtruong/route-group/utils"
 	"regexp"
 	"strconv"
 
@@ -23,17 +24,18 @@ func (u *ProductHandler) GetProductsV1(ctx *gin.Context) {
 	//query fillter
 	search := ctx.Query("search")
 
-	if search == "" {
-		ctx.JSON(http.StatusBadRequest, gin.H{"error": "Search Required"})
+	if err := utils.ValidationRequied("search", search); err != nil {
+		ctx.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
 
-	if len(search) < 3 || len(search) > 50 {
-		ctx.JSON(http.StatusBadRequest, gin.H{"error": "Search name between 3 and 50 charactor"})
+	if err := utils.ValidationStringLenght("search", search, 3, 20); err != nil {
+		ctx.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
-	if !searchRegex.MatchString(search) {
-		ctx.JSON(http.StatusBadRequest, gin.H{"error": "Search must contain only lette,number and spaces"})
+
+	if err := utils.ValidationRegex("search", search, searchRegex, "must contain only letters,number and spaces"); err != nil {
+		ctx.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
 
@@ -54,8 +56,8 @@ func (u *ProductHandler) GetProductsV1(ctx *gin.Context) {
 
 func (u *ProductHandler) GetProductsBySlugV1(ctx *gin.Context) {
 	slug := ctx.Param("slug")
-	if !slugRegex.MatchString(slug) {
-		ctx.JSON(http.StatusBadRequest, gin.H{"error": "Slug must contain only lowercase letter, number, hypens and dots"})
+	if err := utils.ValidationRegex("slug", slug, slugRegex, "must contain only lowercase letter, number, hypens, dots"); err != nil {
+		ctx.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
 

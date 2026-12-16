@@ -37,7 +37,7 @@ func main() {
 		category := v1.Group("/categories")
 		{
 			categoryHandlerV1 := v1handler.NewCategoryHandler()
-			category.GET("/:category",categoryHandlerV1.GetCategoryByCategoryV1)
+			category.GET("/:category", categoryHandlerV1.GetCategoryByCategoryV1)
 		}
 	}
 

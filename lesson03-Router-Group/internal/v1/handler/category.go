@@ -2,6 +2,7 @@ package v1handler
 
 import (
 	"net/http"
+	"npbtruong/route-group/utils"
 
 	"github.com/gin-gonic/gin"
 )
@@ -22,8 +23,8 @@ func NewCategoryHandler() *CategoryHandler {
 func (c *CategoryHandler) GetCategoryByCategoryV1(ctx *gin.Context) {
 	category := ctx.Param("category")
 
-	if !validCategory[category] {
-		ctx.JSON(http.StatusBadRequest, gin.H{"error": "Category by Category not valid", "Category": category})
+	if err := utils.ValidationInlist("category", category, validCategory); err != nil {
+		ctx.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
 

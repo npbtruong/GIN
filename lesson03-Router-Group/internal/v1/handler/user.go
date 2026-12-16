@@ -2,8 +2,7 @@ package v1handler
 
 import (
 	"net/http"
-	"strconv"
-	"uuid"
+	"npbtruong/route-group/utils"
 
 	/*
 		Auto-increment ID:  app nhỏ DB nội bộ, ID không lộ ra ngoài nhưng dễ đoán và khó merge giữa nhiều DB.
@@ -26,34 +25,25 @@ func (u *UserHandler) GetUsersV1(ctx *gin.Context) {
 
 func (u *UserHandler) GetUsersByIdV1(ctx *gin.Context) {
 	userIdStr := ctx.Param("id") // string
-	userId, err := strconv.Atoi(userIdStr)
-	if err != nil {
-		ctx.JSON(http.StatusBadRequest, gin.H{
-			"error":   "ID must be a number",
-			"user_id": userId,
-		})
-		return
-	}
 
-	if userId <= 0 {
-		ctx.JSON(http.StatusBadRequest, gin.H{"error": "ID must be a positive number"})
-		return
+	userId, err := utils.ValidationPositiveInt("id", userIdStr)
+
+	if err != nil {
+		ctx.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 	}
 
 	ctx.JSON(http.StatusOK, gin.H{"message": "User by id (V1)", "user_id": userId})
 }
 
 func (u *UserHandler) GetUsersByUUIdV1(ctx *gin.Context) {
-	UUIdStr := ctx.Param("uuid")
-	_, err := uuid.Parse(UUIdStr)
+	UuidStr := ctx.Param("uuid")
+	uuidValue, err := utils.ValidationUuid("uuid", UuidStr)
 	if err != nil {
-		ctx.JSON(http.StatusBadRequest, gin.H{
-			"error": "ID must be a valid UUId", // nó parse được là uuid đúng ko được là tào lao
-		})
+		ctx.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
 
-	ctx.JSON(http.StatusOK, gin.H{"message": "User by uuid (V1)", "UUID": UUIdStr})
+	ctx.JSON(http.StatusOK, gin.H{"message": "User by uuid (V1)", "UUID": uuidValue})
 }
 
 func (u *UserHandler) CreateUsersV1(ctx *gin.Context) {
