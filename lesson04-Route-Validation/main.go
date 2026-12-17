@@ -39,6 +39,13 @@ func main() {
 			categoryHandlerV1 := v1handler.NewCategoryHandler()
 			category.GET("/:category", categoryHandlerV1.GetCategoryByCategoryV1)
 		}
+
+		new := v1.Group("/news")
+		{
+			newHandlerV1 := v1handler.NewNewsHandler()
+			new.GET("/", newHandlerV1.GetNewsV1)
+			new.GET("/:slug", newHandlerV1.GetNewsV1)
+		}
 	}
 
 	v2 := r.Group("/api/v2")

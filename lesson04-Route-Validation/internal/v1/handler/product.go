@@ -14,7 +14,10 @@ func NewProductHandler() *ProductHandler {
 }
 
 func (u *ProductHandler) GetProductsV1(ctx *gin.Context) {
-	ctx.JSON(http.StatusOK, gin.H{"message": "List all product (V1)"})
+	limit := ctx.DefaultQuery("limit", "10")
+	ctx.JSON(http.StatusOK, gin.H{
+		"message": "List all product (V1)",
+		"limit":   limit})
 }
 
 func (u *ProductHandler) GetProductsByIdV1(ctx *gin.Context) {

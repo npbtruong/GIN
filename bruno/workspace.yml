@@ -8,6 +8,8 @@ collections:
     path: "collections/lesson02-Gin-starter"
   - name: "lesson03-Router-Group"
     path: "collections/lesson03-Router-Group"
+  - name: "lesson04-Route-Validation"
+    path: "collections/lesson04-Route-Validation"
 
 specs:
 
