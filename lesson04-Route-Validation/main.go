@@ -3,6 +3,7 @@ package main
 import (
 	v1handler "npbtruong/lesson04/internal/v1/handler"
 	v2handler "npbtruong/lesson04/internal/v2/handler"
+	"npbtruong/lesson04/utils"
 
 	"github.com/gin-gonic/gin"
 )
@@ -10,6 +11,10 @@ import (
 func main() {
 
 	r := gin.Default()
+
+	if err := utils.RegisterValidators(); err != nil {
+		panic(err)
+	}
 
 	v1 := r.Group("/api/v1")
 	{
