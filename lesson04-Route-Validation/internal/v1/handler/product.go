@@ -48,7 +48,7 @@ func (u *ProductHandler) GetProductsV1(ctx *gin.Context) {
 		params.Date = time.Now().Format("2006-01-02")
 	}
 
-	ctx.JSON(http.StatusOK, gin.H{"message": "List all product (V1)", "Search": params.Search, "Limit": params.Limit, "Email": params.Email,"Date":params.Date})
+	ctx.JSON(http.StatusOK, gin.H{"message": "List all product (V1)", "Search": params.Search, "Limit": params.Limit, "Email": params.Email, "Date": params.Date})
 }
 
 func (u *ProductHandler) GetProductsByIdV1(ctx *gin.Context) {
@@ -66,9 +66,34 @@ func (u *ProductHandler) GetProductsBySlugV1(ctx *gin.Context) {
 	ctx.JSON(http.StatusOK, gin.H{"message": "Product by slug (V1)", "Slug": params.Slug})
 }
 
-func (u *ProductHandler) CreateProductsV1(ctx *gin.Context) {
-	ctx.JSON(http.StatusOK, gin.H{"message": "Create product (V1)"})
+type ProductImage struct {
+	ImageName string `json:"image_name" binding:"required"`
+	ImageLink string `json:"image_link" binding:"required"`
 }
+type CreateProductsV1Param struct {
+	Name         string       `json:"product_name" binding:"required,min=3,max=10"`
+	Price        int          `json:"price" binding:"required,min-price=10000"` // sữa handle Validation vướng chử lí tự
+	Display      bool         `json:"display" binding:"omitempty"`              // nếu ko truyền true có truyền false thì phải in ra là false
+	ProductImage ProductImage `json:"product_image" binding:"required"`
+}
+
+func (u *ProductHandler) CreateProductsV1(ctx *gin.Context) {
+	param := CreateProductsV1Param{Display: true}
+
+	if err := ctx.ShouldBindJSON(&param); err != nil {
+		ctx.JSON(http.StatusBadRequest, utils.HandleValidation(err))
+		return
+	}
+
+	ctx.JSON(http.StatusOK, gin.H{
+		"message":       "Create product (V1)",
+		"product_name":  param.Name,
+		"price":         param.Price,
+		"display":       param.Display,
+		"product_image": param.ProductImage,
+	})
+}
+
 func (u *ProductHandler) UpdateProductsV1(ctx *gin.Context) {
 	ctx.JSON(http.StatusOK, gin.H{"message": "Update product (V1)"})
 }

@@ -3,6 +3,7 @@ package utils
 import (
 	"fmt"
 	"regexp"
+	"strconv"
 	"strings"
 
 	"github.com/gin-gonic/gin"
@@ -53,6 +54,8 @@ func HandleValidation(err error) gin.H {
 				errors[fieldError.Field()] = fieldError.Field() + " phải nhập đúng kiểu email"
 			case "datetime":
 				errors[fieldError.Field()] = fieldError.Field() + " phải nhập đúng kiểu YYYY-MM-DD"
+			case "min-price":
+				errors[fieldError.Field()] = fmt.Sprintf("%s không được ít hơn %s", fieldError.Field(), fieldError.Param())
 
 			}
 
@@ -82,6 +85,14 @@ func RegisterValidators() error {
 	var searchRegex = regexp.MustCompile(`^[a-zA-Z0-9\s]+$`)
 	v.RegisterValidation("search", func(fl validator.FieldLevel) bool {
 		return searchRegex.MatchString(fl.Field().String())
+	})
+
+	v.RegisterValidation("min-price", func(fl validator.FieldLevel) bool {
+		minPrice, err := strconv.ParseInt(fl.Param(), 10, 64)
+		if err != nil {
+			return false
+		}
+		return fl.Field().Int() >= minPrice
 	})
 	return nil
 }
