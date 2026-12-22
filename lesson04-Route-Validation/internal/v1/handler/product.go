@@ -68,12 +68,13 @@ func (u *ProductHandler) GetProductsBySlugV1(ctx *gin.Context) {
 
 type ProductImage struct {
 	ImageName string `json:"image_name" binding:"required"`
-	ImageLink string `json:"image_link" binding:"required"`
+	ImageLink string `json:"image_link" binding:"required,file_ext=jpg png gif"`
 }
 type CreateProductsV1Param struct {
 	Name         string       `json:"product_name" binding:"required,min=3,max=10"`
-	Price        int          `json:"price" binding:"required,min-price=10000"` // sữa handle Validation vướng chử lí tự
-	Display      bool         `json:"display" binding:"omitempty"`              // nếu ko truyền true có truyền false thì phải in ra là false
+	Price        int          `json:"price" binding:"required,min_int=10000"` // sữa handle Validation vướng chử lí tự
+	Display      bool         `json:"display" binding:"omitempty"`            // nếu ko truyền true có truyền false thì phải in ra là false
+	Status       *bool        `json:"status" binding:"omitempty"`             // nếu ko truyền true có truyền false thì phải in ra là false
 	ProductImage ProductImage `json:"product_image" binding:"required"`
 }
 
@@ -83,6 +84,11 @@ func (u *ProductHandler) CreateProductsV1(ctx *gin.Context) {
 	if err := ctx.ShouldBindJSON(&param); err != nil {
 		ctx.JSON(http.StatusBadRequest, utils.HandleValidation(err))
 		return
+	}
+
+	if param.Status == nil {
+		defaultStatus := true
+		param.Status = &defaultStatus
 	}
 
 	ctx.JSON(http.StatusOK, gin.H{

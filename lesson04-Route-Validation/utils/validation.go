@@ -2,6 +2,7 @@ package utils
 
 import (
 	"fmt"
+	"path/filepath"
 	"regexp"
 	"strconv"
 	"strings"
@@ -54,8 +55,12 @@ func HandleValidation(err error) gin.H {
 				errors[fieldError.Field()] = fieldError.Field() + " phải nhập đúng kiểu email"
 			case "datetime":
 				errors[fieldError.Field()] = fieldError.Field() + " phải nhập đúng kiểu YYYY-MM-DD"
-			case "min-price":
-				errors[fieldError.Field()] = fmt.Sprintf("%s không được ít hơn %s", fieldError.Field(), fieldError.Param())
+			case "min_int":
+				errors[fieldError.Field()] = fmt.Sprintf("%s không nhỏ hơn %s", fieldError.Field(), fieldError.Param())
+			case "max_int":
+				errors[fieldError.Field()] = fmt.Sprintf("%s không lớn hơn %s", fieldError.Field(), fieldError.Param())
+			case "file_ext":
+				errors[fieldError.Field()] = fmt.Sprintf("%s chỉ cho phép %s", fieldError.Field(), fieldError.Param())
 
 			}
 
@@ -87,12 +92,39 @@ func RegisterValidators() error {
 		return searchRegex.MatchString(fl.Field().String())
 	})
 
-	v.RegisterValidation("min-price", func(fl validator.FieldLevel) bool {
-		minPrice, err := strconv.ParseInt(fl.Param(), 10, 64)
+	v.RegisterValidation("min_int", func(fl validator.FieldLevel) bool {
+		min, err := strconv.ParseInt(fl.Param(), 10, 64) // base : 10 hệ thập phân , 16 là hex á , còn 64 la fbit
 		if err != nil {
 			return false
 		}
-		return fl.Field().Int() >= minPrice
+		return fl.Field().Int() >= min
 	})
+
+	v.RegisterValidation("max_int", func(fl validator.FieldLevel) bool {
+		max, err := strconv.ParseInt(fl.Param(), 10, 64) // base : 10 hệ thập phân , 16 là hex á , còn 64 la fbit
+		if err != nil {
+			return false
+		}
+		return fl.Field().Int() <= max
+	})
+
+	v.RegisterValidation("file_ext", func(fl validator.FieldLevel) bool {
+		filename := fl.Field().String()
+
+		allowedStr := fl.Param()
+		if allowedStr == "" {
+			return false
+		}
+		allowedExt := strings.Fields(allowedStr)
+		ext := strings.TrimPrefix(strings.ToLower(filepath.Ext(filename)), ".")
+
+		for _, allowed := range allowedExt {
+			if ext == strings.ToLower(allowed) {
+				return true
+			}
+		}
+		return false
+	})
+
 	return nil
 }
