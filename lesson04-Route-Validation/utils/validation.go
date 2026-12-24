@@ -25,19 +25,35 @@ func HandleValidation(err error) gin.H {
 		errors := map[string]string{}
 
 		for _, fieldError := range validationErrors {
+
+			// root := strings.Split(fieldError.Namespace(), ".")[0]
+
+			// rawPath := strings.TrimPrefix(fieldError.Namespace(), root+".")
+
+			// parts := strings.Split(rawPath, ".")
+
+			// for i, part := range parts {
+			// 	if strings.Contains("part", "[") {
+			// 		idx := strings.Index(part, "[")
+			// 		base := part[:idx]
+			// 		index := part[:idx]
+			// 	}
+
+			// }
+
 			switch fieldError.Tag() {
 			case "gt":
-				errors[fieldError.Field()] = fieldError.Field() + " phải lớn hơn " + fieldError.Param()
+				errors[fieldError.Field()] = fmt.Sprintf("%s phải lớn hơn %s", fieldError.Field(), fieldError.Param())
 			case "lt":
-				errors[fieldError.Field()] = fieldError.Field() + " phải nhỏ hơn " + fieldError.Param()
+				errors[fieldError.Field()] = fmt.Sprintf("%s phải nhỏ hơn %s", fieldError.Field(), fieldError.Param())
 			case "gte":
-				errors[fieldError.Field()] = fieldError.Field() + " phải lớn hơn hoặc bằng " + fieldError.Param()
+				errors[fieldError.Field()] = fmt.Sprintf("%s phải lớn hơn hoặc bằng %s", fieldError.Field(), fieldError.Param())
 			case "lte":
-				errors[fieldError.Field()] = fieldError.Field() + " phải nhỏ hơn hoặc bằng " + fieldError.Param()
+				errors[fieldError.Field()] = fmt.Sprintf("%s phải nhỏ hơn hoặc bằng %s", fieldError.Field(), fieldError.Param())
 			case "uuid":
-				errors[fieldError.Field()] = fieldError.Field() + " phải là uuid hợp lệ"
+				errors[fieldError.Field()] = fmt.Sprintf("%s phải là uuid hợp lệ", fieldError.Field())
 			case "slug":
-				errors[fieldError.Field()] = fieldError.Field() + " chỉ được chữ thường ,số, dâu sgachj , dấu chấm"
+				errors[fieldError.Field()] = fmt.Sprintf("%s chỉ được chữ thường ,số, dâu sgachj , dấu chấm", fieldError.Field())
 
 			case "min":
 				errors[fieldError.Field()] = fmt.Sprintf("%s không được ít hơn %s kí tự", fieldError.Field(), fieldError.Param())
@@ -47,14 +63,14 @@ func HandleValidation(err error) gin.H {
 				allowedValue := strings.Join(strings.Split(fieldError.Param(), " "), ",")
 				errors[fieldError.Field()] = fmt.Sprintf("%s phải là một trong các giá trị: %s", fieldError.Field(), allowedValue)
 			case "required":
-				errors[fieldError.Field()] = fieldError.Field() + " là bắc buộc"
+				errors[fieldError.Field()] = fmt.Sprintf("%s  là bắc buộc", fieldError.Field())
 
 			case "search":
-				errors[fieldError.Field()] = fieldError.Field() + " chỉ được chữ thường,in hoa ,số, khoảnh trắng"
+				errors[fieldError.Field()] = fmt.Sprintf("%s  chỉ được chữ thường,in hoa ,số, khoảnh trắng", fieldError.Field())
 			case "email":
-				errors[fieldError.Field()] = fieldError.Field() + " phải nhập đúng kiểu email"
+				errors[fieldError.Field()] = fmt.Sprintf("%s  phải nhập đúng kiểu email", fieldError.Field())
 			case "datetime":
-				errors[fieldError.Field()] = fieldError.Field() + " phải nhập đúng kiểu YYYY-MM-DD"
+				errors[fieldError.Field()] = fmt.Sprintf("%s  phải nhập đúng kiểu YYYY-MM-DD", fieldError.Field())
 			case "min_int":
 				errors[fieldError.Field()] = fmt.Sprintf("%s không nhỏ hơn %s", fieldError.Field(), fieldError.Param())
 			case "max_int":
@@ -127,4 +143,8 @@ func RegisterValidators() error {
 	})
 
 	return nil
+}
+
+func camelToSnake(str string) string {
+	return ""
 }

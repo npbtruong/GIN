@@ -70,12 +70,20 @@ type ProductImage struct {
 	ImageName string `json:"image_name" binding:"required"`
 	ImageLink string `json:"image_link" binding:"required,file_ext=jpg png gif"`
 }
+
+type ProductAttribute struct {
+	AttributeName  string `json:"attribute_name" binding:"required"`
+	AttributeValue string `json:"attribute_value" binding:"required"`
+}
+
 type CreateProductsV1Param struct {
-	Name         string       `json:"product_name" binding:"required,min=3,max=10"`
-	Price        int          `json:"price" binding:"required,min_int=10000"` // sữa handle Validation vướng chử lí tự
-	Display      bool         `json:"display" binding:"omitempty"`            // nếu ko truyền true có truyền false thì phải in ra là false
-	Status       *bool        `json:"status" binding:"omitempty"`             // nếu ko truyền true có truyền false thì phải in ra là false
-	ProductImage ProductImage `json:"product_image" binding:"required"`
+	Name             string             `json:"product_name" binding:"required,min=3,max=10"`
+	Price            int                `json:"price" binding:"required,min_int=10000"` // sữa handle Validation vướng chử lí tự
+	Display          bool               `json:"display" binding:"omitempty"`            // nếu ko truyền true có truyền false thì phải in ra là false
+	Status           *bool              `json:"status" binding:"omitempty"`             // nếu ko truyền true có truyền false thì phải in ra là false
+	ProductImage     ProductImage       `json:"product_image" binding:"required"`       //dive chỉ dành cho slice/array/map
+	Tags             []string           `json:"tags" binding:"required,gt=3,lt=5"`
+	ProductAttribute []ProductAttribute `json:"product_attribute" binding:"required,gt=0,dive"` //dive giúp kiểm tra phần bên trong
 }
 
 func (u *ProductHandler) CreateProductsV1(ctx *gin.Context) {
@@ -92,11 +100,13 @@ func (u *ProductHandler) CreateProductsV1(ctx *gin.Context) {
 	}
 
 	ctx.JSON(http.StatusOK, gin.H{
-		"message":       "Create product (V1)",
-		"product_name":  param.Name,
-		"price":         param.Price,
-		"display":       param.Display,
-		"product_image": param.ProductImage,
+		"message":           "Create product (V1)",
+		"product_name":      param.Name,
+		"price":             param.Price,
+		"display":           param.Display,
+		"product_image":     param.ProductImage,
+		"tags":              param.Tags,
+		"product_attribute": param.ProductAttribute,
 	})
 }
 
