@@ -10,12 +10,24 @@ http:
     type: json
     data: |-
       {
-        "product_name":"ABC",
-        "price":1000000,
-        "product_image":
-        {
-          "image_name":"test.jpeg",
-          "image_link":"https"
+        "product_name": "ABC",
+        "price": 1000000,
+        "product_image": {
+          "image_name": "test.jpg",
+          "image_link": "test.jpg"
+        },
+        "tags": ["go", "gin", "api", "json"],
+        "product_attribute": [
+          {
+            "attribute_name": "color",
+            "attribute_value": "red"
+          }
+        ],
+        "product_info":{
+          "a":{
+            "info_key":"a",
+            "info_value":"b"
+          }
         }
       }
   auth: inherit

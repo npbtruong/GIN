@@ -26,57 +26,62 @@ func HandleValidation(err error) gin.H {
 
 		for _, fieldError := range validationErrors {
 
-			// root := strings.Split(fieldError.Namespace(), ".")[0]
+			root := strings.Split(fieldError.Namespace(), ".")[0]
 
-			// rawPath := strings.TrimPrefix(fieldError.Namespace(), root+".")
+			rawPath := strings.TrimPrefix(fieldError.Namespace(), root+".")
 
-			// parts := strings.Split(rawPath, ".")
+			parts := strings.Split(rawPath, ".")
 
-			// for i, part := range parts {
-			// 	if strings.Contains("part", "[") {
-			// 		idx := strings.Index(part, "[")
-			// 		base := part[:idx]
-			// 		index := part[:idx]
-			// 	}
+			for i, part := range parts {
+				if strings.Contains("part", "[") {
+					idx := strings.Index(part, "[")
+					base := camelToSnake(part[:idx])
+					index := part[:idx]
+					parts[i] = base + index
+				} else {
+					parts[i] = camelToSnake(part)
+				}
 
-			// }
+			}
+
+			fieldPart := strings.Join(parts, ".")
 
 			switch fieldError.Tag() {
 			case "gt":
-				errors[fieldError.Field()] = fmt.Sprintf("%s phải lớn hơn %s", fieldError.Field(), fieldError.Param())
+				errors[fieldPart] = fmt.Sprintf("%s phải lớn hơn %s", fieldPart, fieldError.Param())
 			case "lt":
-				errors[fieldError.Field()] = fmt.Sprintf("%s phải nhỏ hơn %s", fieldError.Field(), fieldError.Param())
+				errors[fieldPart] = fmt.Sprintf("%s phải nhỏ hơn %s", fieldPart, fieldError.Param())
 			case "gte":
-				errors[fieldError.Field()] = fmt.Sprintf("%s phải lớn hơn hoặc bằng %s", fieldError.Field(), fieldError.Param())
+				errors[fieldPart] = fmt.Sprintf("%s phải lớn hơn hoặc bằng %s", fieldPart, fieldError.Param())
 			case "lte":
-				errors[fieldError.Field()] = fmt.Sprintf("%s phải nhỏ hơn hoặc bằng %s", fieldError.Field(), fieldError.Param())
+				errors[fieldPart] = fmt.Sprintf("%s phải nhỏ hơn hoặc bằng %s", fieldPart, fieldError.Param())
 			case "uuid":
-				errors[fieldError.Field()] = fmt.Sprintf("%s phải là uuid hợp lệ", fieldError.Field())
+				errors[fieldPart] = fmt.Sprintf("%s phải là uuid hợp lệ", fieldPart)
 			case "slug":
-				errors[fieldError.Field()] = fmt.Sprintf("%s chỉ được chữ thường ,số, dâu sgachj , dấu chấm", fieldError.Field())
+				errors[fieldPart] = fmt.Sprintf("%s chỉ được chữ thường ,số, dâu sgachj , dấu chấm", fieldPart)
 
 			case "min":
-				errors[fieldError.Field()] = fmt.Sprintf("%s không được ít hơn %s kí tự", fieldError.Field(), fieldError.Param())
+				errors[fieldPart] = fmt.Sprintf("%s không được ít hơn %s kí tự", fieldPart, fieldError.Param())
 			case "max":
-				errors[fieldError.Field()] = fmt.Sprintf("%s không được nhiều hơn %s kí tự", fieldError.Field(), fieldError.Param())
+				errors[fieldPart] = fmt.Sprintf("%s không được nhiều hơn %s kí tự", fieldPart, fieldError.Param())
 			case "oneof":
 				allowedValue := strings.Join(strings.Split(fieldError.Param(), " "), ",")
-				errors[fieldError.Field()] = fmt.Sprintf("%s phải là một trong các giá trị: %s", fieldError.Field(), allowedValue)
+				errors[fieldPart] = fmt.Sprintf("%s phải là một trong các giá trị: %s", fieldPart, allowedValue)
 			case "required":
-				errors[fieldError.Field()] = fmt.Sprintf("%s  là bắc buộc", fieldError.Field())
+				errors[fieldPart] = fmt.Sprintf("%s  là bắc buộc", fieldPart)
 
 			case "search":
-				errors[fieldError.Field()] = fmt.Sprintf("%s  chỉ được chữ thường,in hoa ,số, khoảnh trắng", fieldError.Field())
+				errors[fieldPart] = fmt.Sprintf("%s  chỉ được chữ thường,in hoa ,số, khoảnh trắng", fieldPart)
 			case "email":
-				errors[fieldError.Field()] = fmt.Sprintf("%s  phải nhập đúng kiểu email", fieldError.Field())
+				errors[fieldPart] = fmt.Sprintf("%s  phải nhập đúng kiểu email", fieldPart)
 			case "datetime":
-				errors[fieldError.Field()] = fmt.Sprintf("%s  phải nhập đúng kiểu YYYY-MM-DD", fieldError.Field())
+				errors[fieldPart] = fmt.Sprintf("%s  phải nhập đúng kiểu YYYY-MM-DD", fieldPart)
 			case "min_int":
-				errors[fieldError.Field()] = fmt.Sprintf("%s không nhỏ hơn %s", fieldError.Field(), fieldError.Param())
+				errors[fieldPart] = fmt.Sprintf("%s không nhỏ hơn %s", fieldPart, fieldError.Param())
 			case "max_int":
-				errors[fieldError.Field()] = fmt.Sprintf("%s không lớn hơn %s", fieldError.Field(), fieldError.Param())
+				errors[fieldPart] = fmt.Sprintf("%s không lớn hơn %s", fieldPart, fieldError.Param())
 			case "file_ext":
-				errors[fieldError.Field()] = fmt.Sprintf("%s chỉ cho phép %s", fieldError.Field(), fieldError.Param())
+				errors[fieldPart] = fmt.Sprintf("%s chỉ cho phép %s", fieldPart, fieldError.Param())
 
 			}
 
@@ -143,8 +148,4 @@ func RegisterValidators() error {
 	})
 
 	return nil
-}
-
-func camelToSnake(str string) string {
-	return ""
 }
