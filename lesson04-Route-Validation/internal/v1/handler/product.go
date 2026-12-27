@@ -1,9 +1,11 @@
 package v1handler
 
 import (
+	"fmt"
 	"net/http"
 	"npbtruong/lesson04/utils"
 	"time"
+	"uuid"
 
 	"github.com/gin-gonic/gin"
 )
@@ -90,6 +92,7 @@ type CreateProductsV1Param struct {
 	Tags             []string               `json:"tags" binding:"required,gt=3,lt=5"`
 	ProductAttribute []ProductAttribute     `json:"product_attribute" binding:"required,gt=0,dive"` //dive giúp kiểm tra phần bên trong
 	ProductInfo      map[string]ProductInfo `json:"product_info" binding:"required,gt=0,dive"`
+	ProductMetadata  map[string]any         `json:"product_metadata" binding:"omitempty"` //omitempty nghĩa là: nếu field đang là zero value ("", 0, false, nil) thì bỏ qua các rule đứng sau nó. Vì vậy nó chỉ có tác dụng khi đi kèm rule 
 }
 
 func (u *ProductHandler) CreateProductsV1(ctx *gin.Context) {
@@ -98,6 +101,17 @@ func (u *ProductHandler) CreateProductsV1(ctx *gin.Context) {
 	if err := ctx.ShouldBindJSON(&param); err != nil {
 		ctx.JSON(http.StatusBadRequest, utils.HandleValidation(err))
 		return
+	}
+
+	for key := range param.ProductInfo {
+		if _, err := uuid.Parse(key); err != nil {
+			ctx.JSON(http.StatusBadRequest, gin.H{
+				"error": gin.H{
+					"product_info": fmt.Sprintf("Key %s không phải uuid hợp lệ", key),
+				},
+			})
+			return
+		}
 	}
 
 	if param.Status == nil {
@@ -114,6 +128,7 @@ func (u *ProductHandler) CreateProductsV1(ctx *gin.Context) {
 		"tags":              param.Tags,
 		"product_attribute": param.ProductAttribute,
 		"product_info":      param.ProductInfo,
+		"product_metadata":  param.ProductMetadata,
 	})
 }
 

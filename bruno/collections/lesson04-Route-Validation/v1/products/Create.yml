@@ -21,13 +21,29 @@ http:
           {
             "attribute_name": "color",
             "attribute_value": "red"
+          },
+          {
+            "attribute_name": "color",
+            "attribute_value": "blue"
           }
         ],
-        "product_info":{
-          "a":{
-            "info_key":"a",
-            "info_value":"b"
+        "product_info": {
+          "21597515-4f08-4fa9-8f09-559775911366": {
+            "info_key": "a",
+            "info_value": "b"
+          },
+          "13297515-4f08-4fa9-8f09-559775911345": {
+            "info_key": "c",
+            "info_value": "d"
           }
+        },
+        "product_metadata": {
+          "string":"abc",
+          "int":123,
+          "slice":["2",2,2.2,true],
+          "bool":false,
+          "map":{"key":"value"},
+          "struct":{"id":"123","email":"@gmail"}
         }
       }
   auth: inherit
