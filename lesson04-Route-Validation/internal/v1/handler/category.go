@@ -28,3 +28,7 @@ func (c *CategoryHandler) GetCategoryByCategoryV1(ctx *gin.Context) {
 
 	ctx.JSON(http.StatusOK, gin.H{"message": "Category by Category (V1)", "Category": params.Category})
 }
+//"Context trong Go dùng để báo hủy, đặt timeout và truyền dữ liệu của request qua các hàm và goroutine. Ví dụ client ngắt kết nối thì query database cũng được hủy theo, đỡ tốn tài nguyên."
+func (c *CategoryHandler) PostCategoriesV1(ctx *gin.Context){
+	
+}

@@ -43,6 +43,7 @@ func main() {
 		{
 			categoryHandlerV1 := v1handler.NewCategoryHandler()
 			category.GET("/:category", categoryHandlerV1.GetCategoryByCategoryV1)
+			category.POST("/", categoryHandlerV1.PostCategoriesV1)
 		}
 
 		new := v1.Group("/news")
