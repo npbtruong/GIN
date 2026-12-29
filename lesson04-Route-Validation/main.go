@@ -51,6 +51,7 @@ func main() {
 			newHandlerV1 := v1handler.NewNewsHandler()
 			new.GET("/", newHandlerV1.GetNewsV1)
 			new.GET("/:slug", newHandlerV1.GetNewsV1)
+			new.POST("/", newHandlerV1.PostNewsV1)
 		}
 	}
 
