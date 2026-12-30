@@ -1,0 +1,32 @@
+info:
+  name: Post upload-file
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: http://localhost:8080/api/v1/news/upload-file
+  body:
+    type: multipart-form
+    data:
+      - name: title
+        type: text
+        value: abc
+        contentType: text
+      - name: status
+        type: text
+        value: "1"
+        contentType: text
+      - name: image
+        type: file
+        value:
+          - C:\Users\Tadidi\Downloads\MAIN.png
+        contentType: image/png
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

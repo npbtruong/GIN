@@ -20,7 +20,7 @@ http:
       - name: image
         type: file
         value:
-          - C:\Users\MyPC\Downloads\favicon-gopher-plain.png
+          - C:\Users\Tadidi\Downloads\MAIN.png
         contentType: image/png
   auth: inherit
 

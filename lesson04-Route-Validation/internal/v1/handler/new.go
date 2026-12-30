@@ -47,6 +47,12 @@ func (n NewsHandler) PostNewsV1(ctx *gin.Context) {
 		return
 	}
 
+	// <<20 là 1^20 tức 1MB á
+	if image.Size > 5<<20 {
+		ctx.JSON(http.StatusBadRequest, gin.H{"error": "File is too large maximum 5MB"})
+		return
+	}
+
 	err = os.MkdirAll("./uploads", os.ModePerm)
 	if err != nil {
 		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "Cannot create upload folder"})
@@ -66,5 +72,34 @@ func (n NewsHandler) PostNewsV1(ctx *gin.Context) {
 		"status":  params.Status,
 		"image":   image.Filename,
 		"path":    dst,
+	})
+}
+
+func (n NewsHandler) PostUploadFileNewsV1(ctx *gin.Context) {
+	var params PostNewsV1Param
+
+	if err := ctx.ShouldBind(&params); err != nil {
+		ctx.JSON(http.StatusBadRequest, utils.HandleValidation(err))
+		return
+	}
+
+	image, err := ctx.FormFile("image")
+	if err != nil {
+		ctx.JSON(http.StatusBadRequest, gin.H{"error": "File is required"})
+		return
+	}
+
+	fileName, err := utils.ValidateFile(image, "./uploads")
+	if err != nil {
+		ctx.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	ctx.JSON(http.StatusOK, gin.H{
+		"message": "Post News V1",
+		"title":   params.Title,
+		"status":  params.Status,
+		"image":   fileName,
+		"path":    "/uploads/" + fileName,
 	})
 }
