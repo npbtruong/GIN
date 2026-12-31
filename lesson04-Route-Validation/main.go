@@ -53,6 +53,7 @@ func main() {
 			new.GET("/:slug", newHandlerV1.GetNewsV1)
 			new.POST("/", newHandlerV1.PostNewsV1)
 			new.POST("/upload-file", newHandlerV1.PostUploadFileNewsV1)
+			new.POST("/upload-multiple-file", newHandlerV1.PostUploadMultipleFileNewsV1)
 		}
 	}
 

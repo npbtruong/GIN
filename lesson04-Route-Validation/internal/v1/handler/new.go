@@ -103,3 +103,55 @@ func (n NewsHandler) PostUploadFileNewsV1(ctx *gin.Context) {
 		"path":    "/uploads/" + fileName,
 	})
 }
+
+func (n NewsHandler) PostUploadMultipleFileNewsV1(ctx *gin.Context) {
+	var params PostNewsV1Param
+
+	if err := ctx.ShouldBind(&params); err != nil {
+		ctx.JSON(http.StatusBadRequest, utils.HandleValidation(err))
+		return
+	}
+
+	form, err := ctx.MultipartForm()
+	if err != nil {
+		ctx.JSON(http.StatusBadRequest, gin.H{"error": "Invalid Multipart form"})
+		return
+	}
+
+	images := form.File["images"]
+	if len(images) == 0 {
+		ctx.JSON(http.StatusBadRequest, gin.H{"error": "No file provide"})
+		return
+	}
+
+	var successFiles []string
+	var failFiles []map[string]string
+
+	// images là slice gồm index và phần tử
+	for _, image := range images {
+		fileName, err := utils.ValidateFile(image, "./uploads")
+		if err != nil {
+			failFiles = append(failFiles, map[string]string{
+				"filename": image.Filename,
+				"error":    err.Error(),
+			})
+			continue
+		}
+
+		successFiles = append(successFiles, fileName)
+	}
+
+	response := gin.H{
+		"message": "Post News V1",
+		"title":   params.Title,
+		"status":  params.Status,
+		"images":  successFiles,
+	}
+
+	if len(failFiles) > 0 {
+		response["message"] = "Upload complete with partial error!"
+		response["error_files"] = failFiles
+	}
+
+	ctx.JSON(http.StatusOK, response)
+}
