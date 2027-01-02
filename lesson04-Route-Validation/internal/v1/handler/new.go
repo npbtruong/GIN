@@ -138,7 +138,9 @@ func (n NewsHandler) PostUploadMultipleFileNewsV1(ctx *gin.Context) {
 			continue
 		}
 
-		successFiles = append(successFiles, fileName)
+		tempFilePath := "http://localhost:8080/images/" + fileName
+
+		successFiles = append(successFiles, tempFilePath)
 	}
 
 	response := gin.H{

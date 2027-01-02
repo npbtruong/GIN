@@ -20,11 +20,8 @@ http:
       - name: images
         type: file
         value:
-          - C:\Users\Tadidi\Downloads\fake.png
-          - C:\Users\Tadidi\Downloads\pool_at_night-wallpaper-400x240.jpg
-          - C:\Users\Tadidi\Downloads\MAIN.png
-          - C:\Users\Tadidi\Downloads\claude.webp
-        contentType: multipart/mixed
+          - C:\Users\joe19\Downloads\images.jpg
+        contentType: image/jpeg
   auth: inherit
 
 settings:
