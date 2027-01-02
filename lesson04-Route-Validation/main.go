@@ -3,6 +3,7 @@ package main
 import (
 	v1handler "npbtruong/lesson04/internal/v1/handler"
 	v2handler "npbtruong/lesson04/internal/v2/handler"
+	"npbtruong/lesson04/middleware"
 	"npbtruong/lesson04/utils"
 
 	"github.com/gin-gonic/gin"
@@ -11,6 +12,8 @@ import (
 func main() {
 
 	r := gin.Default()
+
+	//r.Use(middleware.BasicMiddleware()) // set middleware toàn cục
 
 	if err := utils.RegisterValidators(); err != nil {
 		panic(err)
@@ -39,7 +42,7 @@ func main() {
 			product.DELETE("/:id", productHandlerV1.DeleteProductsV1)
 		}
 
-		category := v1.Group("/categories")
+		category := v1.Group("/categories").Use(middleware.BasicMiddleware()) // set middleware group
 		{
 			categoryHandlerV1 := v1handler.NewCategoryHandler()
 			category.GET("/:category", categoryHandlerV1.GetCategoryByCategoryV1)
@@ -49,7 +52,7 @@ func main() {
 		new := v1.Group("/news")
 		{
 			newHandlerV1 := v1handler.NewNewsHandler()
-			new.GET("/", newHandlerV1.GetNewsV1)
+			new.GET("/", middleware.BasicMiddleware(), newHandlerV1.GetNewsV1) // set middleware cho 1 route
 			new.GET("/:slug", newHandlerV1.GetNewsV1)
 			new.POST("/", newHandlerV1.PostNewsV1)
 			new.POST("/upload-file", newHandlerV1.PostUploadFileNewsV1)
